@@ -1,0 +1,20 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.0.0] - 2025-02-06
+
+### Added
+- Initial release as a UPM package
+- Auto-delete mode: automatically removes empty folders when assets are moved or deleted
+- Manual scan: print all empty folders in the project
+- Manual delete: remove all empty folders in the project
+- Menu items under `Assets > Empty Folder Tool`
+- EditorPrefs persistence for auto-delete toggle state
+- Proper namespace: `EntropyReductionServices.EmptyFolderTool`
+- Assembly definition for Editor-only compilation
+- Unit tests for `IsEmptyRecursive` logic
+- MIT License
