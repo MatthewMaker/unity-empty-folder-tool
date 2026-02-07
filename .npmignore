@@ -1,0 +1,6 @@
+# Don't include in published npm package
+.github/
+scripts/
+.git/
+.gitignore
+.npmignore

@@ -74,3 +74,38 @@ jobs:
             echo "Error: No C# files found in Editor directory"
             exit 1
           fi
+
+      - name: Verify meta files exist
+        run: |
+          # Check that all required files have .meta files
+          MISSING_META=0
+
+          for file in package.json README.md CHANGELOG.md LICENSE.md; do
+            if [ -f "$file" ] && [ ! -f "${file}.meta" ]; then
+              echo "Error: Missing ${file}.meta"
+              MISSING_META=1
+            fi
+          done
+
+          for dir in Editor Tests Tests/Editor; do
+            if [ -d "$dir" ] && [ ! -f "${dir}.meta" ]; then
+              echo "Error: Missing ${dir}.meta"
+              MISSING_META=1
+            fi
+          done
+
+          # Check all .cs and .asmdef files have meta files
+          find . -type f \( -name "*.cs" -o -name "*.asmdef" \) ! -path "./.git/*" | while read -r file; do
+            if [ ! -f "${file}.meta" ]; then
+              echo "Error: Missing ${file}.meta"
+              MISSING_META=1
+            fi
+          done
+
+          if [ "$MISSING_META" -eq 1 ]; then
+            echo ""
+            echo "Run 'scripts/generate-meta-files.sh' to generate missing meta files"
+            exit 1
+          fi
+
+          echo "All meta files present"

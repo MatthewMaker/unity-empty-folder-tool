@@ -1,7 +1,7 @@
 {
   "name": "com.entropyreductionservices.empty-folder-tool",
   "displayName": "Empty Folder Tool",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "unity": "2021.3",
   "description": "Unity editor tool to identify and remove empty folders. Supports auto-delete mode and manual scanning. Useful for preventing git meta file conflicts caused by empty folders.",
   "keywords": [
