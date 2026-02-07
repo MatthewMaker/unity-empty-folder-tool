@@ -18,5 +18,8 @@
     "type": "git",
     "url": "git@github.com:MatthewMaker/unity-empty-folder-tool.git"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "publishConfig": {
+    "registry": "https://cicd.entropyreductionservices.com/"
+  }
 }

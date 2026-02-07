@@ -12,6 +12,25 @@ This tool solves the problem by:
 
 ## Installation
 
+### Via Scoped Registry (Recommended)
+
+Add the following to your `Packages/manifest.json`:
+
+```json
+{
+  "scopedRegistries": [
+    {
+      "name": "Entropy Reduction Services",
+      "url": "https://cicd.entropyreductionservices.com/",
+      "scopes": ["com.entropyreductionservices"]
+    }
+  ],
+  "dependencies": {
+    "com.entropyreductionservices.empty-folder-tool": "1.0.0"
+  }
+}
+```
+
 ### Via Unity Package Manager (Git URL)
 
 1. Open Unity and go to **Window > Package Manager**
@@ -19,7 +38,7 @@ This tool solves the problem by:
 3. Enter: `git@github.com:MatthewMaker/unity-empty-folder-tool.git`
 4. Click **Add**
 
-### Via manifest.json
+### Via manifest.json (Git)
 
 Add the following to your `Packages/manifest.json`:
 

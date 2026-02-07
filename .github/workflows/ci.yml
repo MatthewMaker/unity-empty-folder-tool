@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.cs'
+      - 'package.json'
+      - '.github/workflows/**'
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate package.json
+        run: |
+          # Check required fields exist
+          jq -e '.name' package.json
+          jq -e '.version' package.json
+          jq -e '.unity' package.json
+          echo "package.json validation passed"
+
+      - name: Verify package name format
+        run: |
+          NAME=$(jq -r '.name' package.json)
+          if [[ ! "$NAME" =~ ^com\.[a-z]+\.[a-z0-9-]+$ ]]; then
+            echo "Error: Package name '$NAME' doesn't follow UPM naming convention (com.company.package-name)"
+            exit 1
+          fi
+          echo "Package name format is valid: $NAME"
+
+      - name: Check CHANGELOG has entry for current version
+        run: |
+          VERSION=$(jq -r '.version' package.json)
+          if grep -q "## \[$VERSION\]" CHANGELOG.md; then
+            echo "CHANGELOG entry found for version $VERSION"
+          else
+            echo "Warning: No CHANGELOG entry for version $VERSION"
+            echo "Please add a changelog entry before releasing."
+          fi
+
+      - name: Verify assembly definitions exist
+        run: |
+          if [ ! -f "Editor/EmptyFolderTool.Editor.asmdef" ]; then
+            echo "Error: Editor/EmptyFolderTool.Editor.asmdef not found"
+            exit 1
+          fi
+          if [ ! -f "Tests/Editor/EmptyFolderTool.Tests.asmdef" ]; then
+            echo "Error: Tests/Editor/EmptyFolderTool.Tests.asmdef not found"
+            exit 1
+          fi
+          echo "Assembly definitions found"
+
+      - name: Check for required directories
+        run: |
+          for dir in Editor Tests/Editor; do
+            if [ ! -d "$dir" ]; then
+              echo "Error: Required directory $dir not found"
+              exit 1
+            fi
+          done
+          echo "All required directories exist"
+
+      - name: Verify Editor code exists
+        run: |
+          CS_COUNT=$(find Editor -name "*.cs" 2>/dev/null | wc -l)
+          echo "Editor C# files: $CS_COUNT"
+
+          if [ "$CS_COUNT" -eq 0 ]; then
+            echo "Error: No C# files found in Editor directory"
+            exit 1
+          fi
