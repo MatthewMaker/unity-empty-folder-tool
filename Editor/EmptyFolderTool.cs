@@ -106,6 +106,12 @@ namespace EntropyReductionServices.EmptyFolderTool
 
         private static void DeleteUpmostEmptyDirectory(string assetPath)
         {
+            // Skip invalid or empty paths
+            if (string.IsNullOrEmpty(assetPath) || !assetPath.StartsWith(AssetsFolderName, StringComparison.Ordinal))
+            {
+                return;
+            }
+
             try
             {
                 var assetDir = Path.GetDirectoryName(assetPath);
@@ -128,6 +134,10 @@ namespace EntropyReductionServices.EmptyFolderTool
             {
                 // Folder already gone, no action needed
             }
+            catch (ArgumentException)
+            {
+                // Invalid path characters - skip silently
+            }
             catch (UnauthorizedAccessException e)
             {
                 Debug.LogWarning($"[EmptyFolderTool] Permission denied: {e.Message}");
@@ -138,7 +148,7 @@ namespace EntropyReductionServices.EmptyFolderTool
             }
             catch (Exception e)
             {
-                // Catch-all for unexpected errors (ArgumentException, PathTooLongException, etc.)
+                // Catch-all for unexpected errors (PathTooLongException, etc.)
                 Debug.LogException(e);
             }
         }
